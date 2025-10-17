@@ -1,35 +1,12 @@
 import uvicorn
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
-metadata = [
-    {
-        "name": "API - Tech Challenge FIAP - Oficina Mecânica",
-        "description": "Desafio proposto pela FIAP para fazer a gestão de uma oficina mecânica.",
-    }
-]
+from app.core.api.app_factory import create_app
+
+app = create_app()
 
 
-app = FastAPI(
-    title="Oficina Mecânica - Tech Challenge FIAP",
-    description="API desenvolvida para o Tech Challenge FIAP - Oficina Mecânica.",
-    version="0.0.1",
-    openapi_tags=metadata,
-)
-
-ORIGINS = ["*"]
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-
-@app.get("/", tags=["Root"])
-async def read_root():
+@app.get("/health", tags=["Root"])
+async def read_health():
     return {"message": "Welcome to the Tech Challenge FIAP - Oficina Mecânica API!"}
 
 
