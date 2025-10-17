@@ -3,7 +3,7 @@ from datetime import datetime
 
 
 @dataclass
-class UserEntitie:
+class UserEntity:
     id: str
     email: str
     password: str
