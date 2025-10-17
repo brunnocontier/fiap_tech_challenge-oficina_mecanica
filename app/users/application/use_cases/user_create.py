@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from app.users.application.dto.user_input import CreateUserInput
+from app.users.application.dto.user_input import UserCreateInput
 from app.users.application.dto.user_output import UserOutput
 from app.users.domain.entities.user_entities import UserEntity
 from app.users.domain.repositories.user_repository import UserRepository
@@ -15,7 +15,7 @@ class UserCreateUseCase:
         self.repo = repo
         self.hasher = hasher
 
-    def execute(self, user_data: CreateUserInput) -> UserOutput:
+    def execute(self, user_data: UserCreateInput) -> UserOutput:
         now = datetime.now(timezone.utc)
 
         user_entity = UserEntity(
