@@ -1,4 +1,4 @@
-from app.users.application.dto.user_output import UserOutput
+from app.users.application.dto import UserOutput
 from app.users.domain.repositories.user_repository import UserRepository
 
 

@@ -1,7 +1,7 @@
 # Arquivo user_auth gerado automaticamente.
 
 
-from app.users.application.dto.user_output import UserAuthenticateOutput, UserOutput, UserTokenOutput
+from app.users.application.dto import UserAuthenticateOutput, UserOutput, UserTokenOutput
 from app.users.domain.repositories.user_repository import UserRepository
 from app.users.domain.services.jwt_service import JWTService
 from app.users.domain.services.password_hasher_service import PasswordHasher
