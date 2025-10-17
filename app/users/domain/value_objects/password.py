@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from app.users.application.use_cases.user_create import PasswordHasher
+from app.users.domain.services.password_hasher_service import PasswordHasher
 
 
 @dataclass(frozen=True)

@@ -12,9 +12,12 @@ class CpfCnpj:
 
     def __post_init__(self):
         normalized = self._normalize(self.value)
+
         validator = validate_docbr.CPF() if len(normalized) == 11 else validate_docbr.CNPJ()
         if not validator.validate(normalized):
             raise ValueError(f"CPF/CNPJ inválido: {self.value}")
+
+        self.__dict__["value"] = normalized
 
     def __str__(self) -> str:
         value = self._normalize(self.value)
