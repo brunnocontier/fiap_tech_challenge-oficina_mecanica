@@ -21,7 +21,7 @@ def session():
 @pytest.fixture
 def client():
     """Cria um cliente de teste FastAPI"""
-    from app.main import app  # Importa a aplicação FastAPI
+    from app.main import app
 
     with TestClient(app) as test_client:
         yield test_client
