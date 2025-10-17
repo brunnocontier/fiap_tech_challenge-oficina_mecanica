@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 
 @dataclass
-class CreateUserInput:
+class UserCreateInput:
     email: str
     password: str
     name: str
@@ -11,12 +11,12 @@ class CreateUserInput:
 
 
 @dataclass
-class AuthenticateUserInput:
+class UserAuthenticateInput:
     email: str
     password: str
 
 
 @dataclass
-class UpdateUserInput:
+class UserUpdateInput:
     name: str
     phone: str

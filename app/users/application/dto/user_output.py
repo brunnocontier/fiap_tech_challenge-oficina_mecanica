@@ -12,3 +12,15 @@ class UserOutput:
     is_active: bool
     created_at: datetime
     updated_at: datetime
+
+
+@dataclass
+class UserTokenOutput:
+    access_token: str
+    token_type: str = "Bearer"
+
+
+@dataclass
+class UserAuthenticateOutput:
+    user: UserOutput
+    token: UserTokenOutput
