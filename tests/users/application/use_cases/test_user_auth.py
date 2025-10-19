@@ -1,7 +1,7 @@
 import pytest
 
-from app.users.application.dto import UserAuthenticateOutput
-from app.users.application.use_cases import UserAuthUseCase
+from app.application.users.dto import UserAuthenticateOutput
+from app.application.users.use_cases import UserAuthUseCase
 
 
 class TestUserAuthUseCase:

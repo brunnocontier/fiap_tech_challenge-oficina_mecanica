@@ -1,8 +1,8 @@
 import datetime
 
-from app.users.domain.entities.user_entities import UserEntity
-from app.users.domain.value_objects.cpf_cnpj import CpfCnpj
-from app.users.domain.value_objects.password import Password
+from app.domain.users.entities.user_entities import UserEntity
+from app.domain.users.value_objects.cpf_cnpj import CpfCnpj
+from app.domain.users.value_objects.password import Password
 
 
 class TestUserEntity:

@@ -3,9 +3,8 @@ from unittest.mock import patch
 
 import pytest
 
-from app.users.application.dto import UserUpdateInput
-from app.users.application.dto import UserOutput
-from app.users.application.use_cases.user_update import UserUpdateUseCase
+from app.application.users.dto import UserOutput, UserUpdateInput
+from app.application.users.use_cases.user_update import UserUpdateUseCase
 
 
 class TestUserUpdateUseCase:
@@ -65,7 +64,7 @@ class TestUserUpdateUseCase:
         # Verificar que o método update não foi chamado
         mock_user_repository.update.assert_not_called()
 
-    @patch("app.users.application.use_cases.user_update.datetime")
+    @patch("app.application.users.use_cases.user_update.datetime")
     def test_updated_at_is_set_correctly(self, mock_datetime, update_use_case, mock_user_repository, valid_user_entity, user_update_data, mock_uuid):
         """Testa se o campo updated_at é atualizado corretamente"""
         # Arrange

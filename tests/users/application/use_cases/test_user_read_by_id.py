@@ -1,7 +1,7 @@
 import pytest
 
-from app.users.application.dto import UserOutput
-from app.users.application.use_cases.user_read_by_id import UserReadUseCase
+from app.application.users.dto import UserOutput
+from app.application.users.use_cases.user_read_by_id import UserReadUseCase
 
 
 class TestUserReadUseCase:

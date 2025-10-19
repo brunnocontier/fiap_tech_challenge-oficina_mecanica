@@ -1,6 +1,6 @@
 import pytest
 
-from app.users.application.use_cases import UserDeleteUseCase
+from app.application.users.use_cases import UserDeleteUseCase
 
 
 class TestUserDeleteUseCase:

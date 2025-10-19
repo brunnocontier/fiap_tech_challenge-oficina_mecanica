@@ -3,8 +3,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from app.users.domain.services.password_hasher_service import PasswordHasher
-from app.users.domain.value_objects.password import Password
+from app.domain.users.services.password_hasher_service import PasswordHasher
+from app.domain.users.value_objects.password import Password
 
 
 class TestPassword:

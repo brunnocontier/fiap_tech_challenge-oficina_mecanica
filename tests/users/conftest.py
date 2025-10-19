@@ -3,13 +3,13 @@ from unittest.mock import Mock
 
 import pytest
 
-from app.users.application.dto.user_input import UserCreateInput
-from app.users.domain.entities.user_entities import UserEntity
-from app.users.domain.repositories.user_repository import UserRepository
-from app.users.domain.services.jwt_service import JWTService
-from app.users.domain.services.password_hasher_service import PasswordHasher
-from app.users.domain.value_objects.cpf_cnpj import CpfCnpj
-from app.users.domain.value_objects.password import Password
+from app.application.users.dto.user_input import UserCreateInput
+from app.domain.users.entities.user_entities import UserEntity
+from app.domain.users.repositories.user_repository import UserRepository
+from app.domain.users.services.jwt_service import JWTService
+from app.domain.users.services.password_hasher_service import PasswordHasher
+from app.domain.users.value_objects.cpf_cnpj import CpfCnpj
+from app.domain.users.value_objects.password import Password
 
 
 @pytest.fixture

@@ -1,9 +1,8 @@
 import pytest
 
-from app.users.application.dto import UserCreateInput
-from app.users.application.dto import UserOutput
-from app.users.application.use_cases import UserCreateUseCase
-from app.users.domain.entities.user_entities import UserEntity
+from app.application.users.dto import UserOutput
+from app.application.users.use_cases import UserCreateUseCase
+from app.domain.users.entities.user_entities import UserEntity
 
 
 class TestUserCreateUseCase:

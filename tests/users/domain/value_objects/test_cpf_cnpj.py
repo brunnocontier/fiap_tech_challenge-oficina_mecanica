@@ -2,7 +2,7 @@ import dataclasses
 
 import pytest
 
-from app.users.domain.value_objects.cpf_cnpj import CpfCnpj
+from app.domain.users.value_objects.cpf_cnpj import CpfCnpj
 
 
 class TestCpfCnpj:
