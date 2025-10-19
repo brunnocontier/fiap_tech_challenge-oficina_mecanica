@@ -1,0 +1,9 @@
+from app.domain.users.services.password_hasher_service import PasswordHasher
+
+
+class BcryptPasswordHasher(PasswordHasher):
+    def hash(self, password: str) -> str:
+        raise NotImplementedError
+
+    def verify(self, plain_password: str, hashed_password: str) -> bool:
+        raise NotImplementedError

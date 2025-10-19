@@ -7,6 +7,7 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
+    DB_DRIVER: str
     DB_USER: str
     DB_PASSWORD: str
     DB_HOST: str
