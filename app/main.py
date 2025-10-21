@@ -1,6 +1,7 @@
 import uvicorn
 
 from app.core.api.app_factory import create_app
+from app.presentation import users_router
 
 app = create_app()
 
@@ -8,6 +9,9 @@ app = create_app()
 @app.get("/health", tags=["Root"])
 async def read_health():
     return {"message": "Welcome to the Tech Challenge FIAP - Oficina Mecânica API!"}
+
+
+app.include_router(router=users_router, prefix="/users", tags=["Users"])
 
 
 if __name__ == "__main__":
