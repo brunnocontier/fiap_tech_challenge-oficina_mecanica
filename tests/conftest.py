@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 
 @pytest.fixture
-def session():
+def mock_session():
     """Cria uma sessão SQLAlchemy em memória para testes"""
     engine = create_engine(
         "sqlite:///:memory:",
@@ -15,7 +15,15 @@ def session():
 
     # Retornar a sessão
     with Session(engine) as session:
+        from app.core.db.db_config import Base
+
+        Base.metadata.create_all(bind=engine)
+
         yield session
+
+        session.close()
+
+        Base.metadata.drop_all(bind=engine)
 
 
 @pytest.fixture
