@@ -1,6 +1,6 @@
 from sqlalchemy import Boolean, Column, DateTime, String, func
 
-from app.infrastructure.database import Base
+from app.core.db.db_config import Base
 
 
 class UserModel(Base):
