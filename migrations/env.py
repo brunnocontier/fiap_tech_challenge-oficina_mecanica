@@ -3,7 +3,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from app.infrastructure.database import Base, string_connection
+from app.core.db import Base, string_connection
 
 # Import todos os os modelos abaixo para que o Alembic possa detectá-los
 from app.infrastructure.users.db.models.user_model import *  # noqa: F401, F403
