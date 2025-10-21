@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import jwt
 
@@ -13,7 +13,7 @@ ALGORITHM = Settings().JWT_ALGORITHM  # type: ignore
 
 class PyJWTService(JWTService):
     def encode(self, payload: UserEntity, expiration: int) -> str:
-        exp = datetime.now().astimezone() + timedelta(minutes=int(expiration))
+        exp = datetime.now(tz=timezone.utc) + timedelta(minutes=int(expiration))
 
         datetime_exp = {"sub": json.dumps(payload.to_dict()), "exp": exp}
 
