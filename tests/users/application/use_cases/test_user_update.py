@@ -9,20 +9,21 @@ from app.application.users.use_cases.user_update import UserUpdateUseCase
 
 class TestUserUpdateUseCase:
     @pytest.fixture
-    def update_use_case(self, mock_user_repository):
+    def update_use_case(self, mock_user_repository, mock_hasher):
         """Cria uma instância do caso de uso para atualização de usuários"""
-        return UserUpdateUseCase(user_repository=mock_user_repository)
+        return UserUpdateUseCase(user_repository=mock_user_repository, hasher=mock_hasher)
 
     @pytest.fixture
     def user_update_data(self):
         """Dados de entrada para atualização de usuário"""
-        return UserUpdateInput(name="Nome Atualizado", phone="11988888888")
+        return UserUpdateInput(name="Nome Atualizado", phone="11988888888", password="senha123")
 
-    def test_execute_updates_user(self, update_use_case, mock_user_repository, valid_user_entity, user_update_data, mock_uuid):
+    def test_execute_updates_user(self, update_use_case, mock_user_repository, valid_user_entity, user_update_data, mock_uuid, mock_hasher):
         """Testa a atualização bem-sucedida de um usuário"""
         # Arrange
         user_id = mock_uuid
         mock_user_repository.read_by_id.return_value = valid_user_entity
+        mock_hasher.hash.return_value = "hash_password"
 
         # Act
         result = update_use_case.execute(user_id, user_update_data)
@@ -31,9 +32,13 @@ class TestUserUpdateUseCase:
         # Verificar se o método read_by_id foi chamado com o ID correto
         mock_user_repository.read_by_id.assert_called_once_with(user_id)
 
+        # Verificar se o método hash foi chamado com a senha correta
+        mock_hasher.hash.assert_called_once_with("senha123")
+
         # Verificar se os dados do usuário foram atualizados corretamente
         assert valid_user_entity.name == "Nome Atualizado"
         assert valid_user_entity.phone == "11988888888"
+        assert valid_user_entity.password.hashed_value == "hash_password"
         assert valid_user_entity.updated_at != valid_user_entity.created_at  # updated_at deve ser atualizado
 
         # Verificar se o método update foi chamado com o usuário atualizado
