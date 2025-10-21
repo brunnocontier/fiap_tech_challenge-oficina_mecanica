@@ -12,3 +12,7 @@ class UserNotFoundError(Exception):
 
 class UnauthorizedError(Exception):
     message = "Unauthorized access."
+
+
+class InvalidCpfCnpjError(Exception):
+    message = "Invalid CPF/CNPJ value."
