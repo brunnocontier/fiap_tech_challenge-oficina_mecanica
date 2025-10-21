@@ -5,11 +5,11 @@ from app.domain.users.repositories.user_repository import UserRepository
 
 
 class UserReadAllUseCase:
-    def __init__(self, user_repository: UserRepository):
-        self.user_repository = user_repository
+    def __init__(self, repo: UserRepository):
+        self.repo = repo
 
     def execute(self) -> List[UserOutput]:
-        users = self.user_repository.read_all()
+        users = self.repo.read_all()
 
         if not users:
             return []
@@ -19,7 +19,7 @@ class UserReadAllUseCase:
                 id=user.id,
                 email=user.email,
                 name=user.name,
-                cpf_cnpj=user.cpf_cnpj.value,
+                cpf_cnpj=user.cpf_cnpj.value if user.cpf_cnpj else None,
                 phone=user.phone,
                 is_active=user.is_active,
                 created_at=user.created_at,
