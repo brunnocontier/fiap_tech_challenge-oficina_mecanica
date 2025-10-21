@@ -1,13 +1,14 @@
 import pytest
 
 from app.application.users.use_cases import UserDeleteUseCase
+from app.domain.users.exceptions.exceptions import UserNotFoundError
 
 
 class TestUserDeleteUseCase:
     @pytest.fixture
     def delete_use_case(self, mock_user_repository):
         """Cria uma instância do caso de uso para exclusão de usuários"""
-        return UserDeleteUseCase(user_repository=mock_user_repository)
+        return UserDeleteUseCase(repo=mock_user_repository)
 
     def test_execute_deletes_user(self, delete_use_case, mock_user_repository, mock_uuid):
         """Testa a exclusão bem-sucedida de um usuário"""
@@ -31,7 +32,7 @@ class TestUserDeleteUseCase:
         mock_user_repository.read_by_id.return_value = None
 
         # Act & Assert
-        with pytest.raises(ValueError, match="User not found"):
+        with pytest.raises(UserNotFoundError, match="User not found"):
             delete_use_case.execute(user_id)
 
         # Verificar se o método read_by_id foi chamado com o ID correto

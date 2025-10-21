@@ -2,6 +2,7 @@ import dataclasses
 
 import pytest
 
+from app.domain.users.exceptions.exceptions import InvalidCpfCnpjError
 from app.domain.users.value_objects.cpf_cnpj import CpfCnpj
 
 
@@ -19,7 +20,7 @@ class TestCpfCnpj:
 
     def test_invalid_cpf(self):
         """Testa que uma exceção é lançada quando um CPF inválido é fornecido"""
-        with pytest.raises(ValueError, match="CPF/CNPJ inválido:"):
+        with pytest.raises(InvalidCpfCnpjError, match="CPF/CNPJ inválido:"):
             CpfCnpj(value="111.111.111-11")
 
     def test_create_valid_cnpj(self):
@@ -35,7 +36,7 @@ class TestCpfCnpj:
 
     def test_invalid_cnpj(self):
         """Testa que uma exceção é lançada quando um CNPJ inválido é fornecido"""
-        with pytest.raises(ValueError, match="CPF/CNPJ inválido:"):
+        with pytest.raises(InvalidCpfCnpjError, match="CPF/CNPJ inválido:"):
             CpfCnpj(value="11.111.111/0001-11")
 
     def test_normalize_removes_non_digits(self):

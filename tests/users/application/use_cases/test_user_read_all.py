@@ -8,7 +8,7 @@ class TestUserReadAllUseCase:
     @pytest.fixture
     def read_all_use_case(self, mock_user_repository):
         """Cria uma instância do caso de uso para listar todos os usuários"""
-        return UserReadAllUseCase(user_repository=mock_user_repository)
+        return UserReadAllUseCase(repo=mock_user_repository)
 
     def test_execute_returns_all_users(self, read_all_use_case, mock_user_repository, valid_user_entity):
         """Testa a listagem bem-sucedida de todos os usuários"""

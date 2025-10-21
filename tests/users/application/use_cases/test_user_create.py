@@ -14,6 +14,8 @@ class TestUserCreateUseCase:
     def test_execute_creates_user(self, create_use_case, mock_user_repository, user_input_data):
         """Testa a criação de um novo usuário"""
         # Act
+        mock_user_repository.read_by_email.return_value = None  # Simula que o usuário não existe
+
         result = create_use_case.execute(user_input_data)
 
         # Assert
@@ -31,6 +33,8 @@ class TestUserCreateUseCase:
     def test_password_is_hashed(self, create_use_case, mock_user_repository, mock_hasher, user_input_data):
         """Testa se a senha é transformada em um objeto Password usando o hasher e o repositório é chamado"""
         # Act
+        mock_user_repository.read_by_email.return_value = None  # Simula que o usuário não existe
+
         create_use_case.execute(user_input_data)
 
         # Assert
@@ -43,6 +47,9 @@ class TestUserCreateUseCase:
     def test_validates_and_creates_user_entity(self, create_use_case, mock_user_repository, user_input_data):
         """Testa se o caso de uso cria uma entidade de usuário corretamente"""
         # Act
+
+        mock_user_repository.read_by_email.return_value = None  # Simula que o usuário não existe
+
         create_use_case.execute(user_input_data)
 
         # Assert

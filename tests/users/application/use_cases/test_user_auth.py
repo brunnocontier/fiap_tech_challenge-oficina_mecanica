@@ -2,6 +2,7 @@ import pytest
 
 from app.application.users.dto import UserAuthenticateOutput
 from app.application.users.use_cases import UserAuthUseCase
+from app.domain.users.exceptions.exceptions import InvalidCredentialsError, UnauthorizedError
 
 
 class TestUserAuthUseCase:
@@ -40,7 +41,7 @@ class TestUserAuthUseCase:
         password = "senha123"
 
         # Act / Assert
-        with pytest.raises(ValueError, match="Invalid email or password"):
+        with pytest.raises(UnauthorizedError, match="Invalid email or password"):
             auth_use_case.execute(email, password)
 
         mock_user_repository.read_by_email.assert_called_once_with(email)
@@ -53,7 +54,7 @@ class TestUserAuthUseCase:
         password = "senha_errada"
 
         # Act / Assert
-        with pytest.raises(ValueError, match="Invalid email or password"):
+        with pytest.raises(InvalidCredentialsError, match="Invalid email or password"):
             auth_use_case.execute(email, password)
 
         mock_user_repository.read_by_email.assert_called_once_with(email)

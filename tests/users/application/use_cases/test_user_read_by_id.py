@@ -2,13 +2,14 @@ import pytest
 
 from app.application.users.dto import UserOutput
 from app.application.users.use_cases.user_read_by_id import UserReadUseCase
+from app.domain.users.exceptions.exceptions import UserNotFoundError
 
 
 class TestUserReadUseCase:
     @pytest.fixture
     def read_use_case(self, mock_user_repository):
         """Cria uma instância do caso de uso para buscar usuário por ID"""
-        return UserReadUseCase(user_repository=mock_user_repository)
+        return UserReadUseCase(repo=mock_user_repository)
 
     def test_execute_returns_user(self, read_use_case, mock_user_repository, valid_user_entity, mock_uuid):
         """Testa a busca bem-sucedida de um usuário por ID"""
@@ -41,7 +42,7 @@ class TestUserReadUseCase:
         mock_user_repository.read_by_id.return_value = None
 
         # Act & Assert
-        with pytest.raises(ValueError, match="User not found"):
+        with pytest.raises(UserNotFoundError, match="User not found"):
             read_use_case.execute(user_id)
 
         # Verificar se o método read_by_id foi chamado com o ID correto
