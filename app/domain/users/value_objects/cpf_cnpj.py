@@ -2,6 +2,8 @@ from dataclasses import dataclass
 
 import validate_docbr
 
+from app.domain.users.exceptions.exceptions import InvalidCpfCnpjError
+
 
 @dataclass(frozen=True)
 class CpfCnpj:
@@ -15,7 +17,7 @@ class CpfCnpj:
 
         validator = validate_docbr.CPF() if len(normalized) == 11 else validate_docbr.CNPJ()
         if not validator.validate(normalized):
-            raise ValueError(f"CPF/CNPJ inválido: {self.value}")
+            raise InvalidCpfCnpjError(f"CPF/CNPJ inválido: {self.value}")
 
         self.__dict__["value"] = normalized
 
