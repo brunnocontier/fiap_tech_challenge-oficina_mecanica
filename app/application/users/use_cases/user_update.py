@@ -2,11 +2,14 @@ from datetime import datetime
 
 from app.application.users.dto import UserOutput, UserUpdateInput
 from app.domain.users.repositories.user_repository import UserRepository
+from app.domain.users.services.password_hasher_service import PasswordHasher
+from app.domain.users.value_objects.password import Password
 
 
 class UserUpdateUseCase:
-    def __init__(self, user_repository: UserRepository):
+    def __init__(self, user_repository: UserRepository, hasher: PasswordHasher):
         self.user_repository = user_repository
+        self.hasher: PasswordHasher = hasher
 
     def execute(self, user_id: str, user_data: UserUpdateInput) -> UserOutput:
         user = self.user_repository.read_by_id(user_id)
@@ -16,6 +19,7 @@ class UserUpdateUseCase:
 
         user.name = user_data.name
         user.phone = user_data.phone
+        user.password = Password.from_plain(plain_password=user_data.password, hasher=self.hasher)
         user.updated_at = datetime.now()
 
         self.user_repository.update(user)

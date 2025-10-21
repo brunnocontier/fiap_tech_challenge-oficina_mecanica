@@ -20,3 +20,4 @@ class UserAuthenticateInput:
 class UserUpdateInput:
     name: str
     phone: str
+    password: str
