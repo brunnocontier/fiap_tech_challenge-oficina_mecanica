@@ -10,6 +10,8 @@ from app.domain.users.services.jwt_service import JWTService
 from app.domain.users.services.password_hasher_service import PasswordHasher
 from app.domain.users.value_objects.cpf_cnpj import CpfCnpj
 from app.domain.users.value_objects.password import Password
+from app.infrastructure.users.db.models.user_model import UserModel
+from app.infrastructure.users.security.pyjwt_service import PyJWTService
 
 
 @pytest.fixture
@@ -35,6 +37,51 @@ def valid_user_entity(mock_password, mock_cpf_cnpj, sample_date):
 
 
 @pytest.fixture
+def valid_list_user_entity(mock_password, mock_cpf_cnpj, sample_date):
+    """Cria uma lista de entidades de usuário válidas para testes"""
+    return [
+        UserEntity(
+            id="123e4567-e89b-12d3-a456-426614174000",
+            email="usuario@teste.com",
+            password=mock_password,
+            name="Usuário de Teste",
+            cpf_cnpj=mock_cpf_cnpj,
+            phone="11999999999",
+            is_active=True,
+            created_at=sample_date,
+            updated_at=sample_date,
+        ),
+        UserEntity(
+            id="223e4567-e89b-12d3-a456-426614174001",
+            email="usuario2@teste.com",
+            password=mock_password,
+            name="Usuário de Teste 2",
+            cpf_cnpj=mock_cpf_cnpj,
+            phone="11999999998",
+            is_active=True,
+            created_at=sample_date,
+            updated_at=sample_date,
+        ),
+    ]
+
+
+@pytest.fixture
+def mock_user_model(sample_date):
+    """Cria um mock de UserModel para testes"""
+    mock = Mock(spec=UserModel)
+    mock.id = "123e4567-e89b-12d3-a456-426614174000"
+    mock.email = "usuario@teste.com"
+    mock.password = "senha_hashed_123"
+    mock.name = "Usuário de Teste"
+    mock.cpf_cnpj = "529.982.247-25"
+    mock.phone = "11999999999"
+    mock.is_active = True
+    mock.created_at = sample_date
+    mock.updated_at = sample_date
+    return mock
+
+
+@pytest.fixture
 def sample_date():
     """Data de exemplo para testes"""
     return datetime.datetime(2025, 10, 17, 14, 30, 0)
@@ -50,6 +97,12 @@ def sample_date_utc():
 def mock_uuid():
     """Retorna um UUID fixo para testes"""
     return "123e4567-e89b-12d3-a456-426614174000"
+
+
+@pytest.fixture
+def jwt_service():
+    """Cria uma instância do PyJWTService para testes"""
+    return PyJWTService()
 
 
 @pytest.fixture
