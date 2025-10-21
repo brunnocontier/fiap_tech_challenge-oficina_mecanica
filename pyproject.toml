@@ -39,5 +39,12 @@ branch = true
 [tool.taskipy.tasks]
 dev = "fastapi dev --host 0.0.0.0 --port 9999"
 start = "python app/main.py"
+
+migrate = "alembic upgrade head"
+revision = "alembic revision --autogenerate -m"
+downgrade = "alembic downgrade"
+check-migrations = "alembic current"
+
 test = "pytest --cov=./app --cov-report=html -v"
+lint = "ruff check ."
 
