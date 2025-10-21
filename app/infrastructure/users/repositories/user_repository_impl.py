@@ -45,6 +45,8 @@ class SqlAlchemyUserRepository(UserRepository):
 
         if result:
             user_dict = user.to_dict()
+            user_dict.pop("id", None)
+            user_dict.pop("created_at", None)
             user_dict.pop("updated_at", None)
 
             for key, value in user_dict.items():
