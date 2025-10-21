@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Optional
 
 
 @dataclass
@@ -6,8 +7,8 @@ class UserCreateInput:
     email: str
     password: str
     name: str
-    cpf_cnpj: str
-    phone: str
+    cpf_cnpj: Optional[str] = None
+    phone: Optional[str] = None
 
 
 @dataclass
@@ -18,6 +19,6 @@ class UserAuthenticateInput:
 
 @dataclass
 class UserUpdateInput:
-    name: str
-    phone: str
-    password: str
+    name: Optional[str] = None
+    phone: Optional[str] = None
+    password: Optional[str] = None
