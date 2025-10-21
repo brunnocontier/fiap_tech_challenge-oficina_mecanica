@@ -26,7 +26,7 @@ class Placa:
         # Padrão antigo: 3 letras, hífen, 4 números
         padrao_antigo = re.compile(r"^[A-Z]{3}-\d{4}$")
         # Padrão Mercosul: 3 letras, 1 número, 1 letra, 2 números
-        padrao_mercosul = re.compile(r"^[A-Z]{3}\d[A-Z\d{2}$")
+        padrao_mercosul = re.compile(r"^[A-Z]{3}\d[A-Z]\d{2}$")
 
         return bool(padrao_antigo.match(placa_normalizada) or padrao_mercosul.match(placa_normalizada))
 
