@@ -5,7 +5,7 @@ from typing import Optional
 from app.domain.veiculos.value_objects.placa import Placa
 
 @dataclass
-class Veiculo:
+class VeiculoEntity:
     """Entidade que representa um veículo no sistema."""
     id: str
     placa: Placa
