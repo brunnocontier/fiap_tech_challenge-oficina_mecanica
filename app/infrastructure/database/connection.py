@@ -30,7 +30,6 @@ class ConnectionSqlAlchemy(ConnectionProtocol):
             yield session
 
         except Exception as error:
-            print(error)
-
+            print(str(error))
         finally:
             session.close()
