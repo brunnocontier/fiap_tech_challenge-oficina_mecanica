@@ -1,10 +1,6 @@
-import re
-from unittest.mock import MagicMock
-
 import pytest
 
 from app.domain.users.entities.user_entities import UserEntity
-from app.infrastructure.users.db.models.user_model import UserModel
 from app.infrastructure.users.repositories.user_repository_impl import SqlAlchemyUserRepository
 
 
@@ -60,6 +56,31 @@ class TestSqlAlchemyUserRepository:
 
         # Act
         result = repository.read_by_id(user_id)
+
+        # Assert
+        assert result is None
+
+    def test_read_by_cpf_cnpj(self, repository, valid_user_entity):
+        """Testa a busca de usuário por CPF/CNPJ"""
+        # Arrange
+        repository.create(valid_user_entity)
+
+        # Act
+        result = repository.read_by_cpf_cnpj(valid_user_entity.cpf_cnpj.value)
+
+        # Assert
+        assert result is not None
+        assert isinstance(result, UserEntity)
+        assert str(result.cpf_cnpj) == str(valid_user_entity.cpf_cnpj)
+        assert result.cpf_cnpj.value == valid_user_entity.cpf_cnpj.value
+
+    def test_read_by_cpf_cnpj_not_found(self, repository):
+        """Testa a busca de usuário por CPF/CNPJ quando não encontra"""
+        # Arrange
+        cpf_cnpj = "non-existent-cpf-cnpj"
+
+        # Act
+        result = repository.read_by_cpf_cnpj(cpf_cnpj)
 
         # Assert
         assert result is None

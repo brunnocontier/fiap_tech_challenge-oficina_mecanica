@@ -65,7 +65,7 @@ class TestCpfCnpj:
 
     def test_equality(self):
         """Testa se dois objetos CpfCnpj com o mesmo valor são considerados iguais"""
-        cpf1 = CpfCnpj(value="28.550.523/0001-20")
+        cpf1 = CpfCnpj(value="28550523000120")
         cpf2 = CpfCnpj(value="28.550.523/0001-20")
         cpf3 = CpfCnpj(value="87.481.213/0001-60")
 

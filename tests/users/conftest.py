@@ -21,14 +21,14 @@ def user_input_data():
 
 
 @pytest.fixture
-def valid_user_entity(mock_password, mock_cpf_cnpj, sample_date):
+def valid_user_entity(mock_password, mock_cpf, sample_date):
     """Cria uma entidade de usuário válida para testes"""
     return UserEntity(
         id="123e4567-e89b-12d3-a456-426614174000",
         email="usuario@teste.com",
         password=mock_password,
         name="Usuário de Teste",
-        cpf_cnpj=mock_cpf_cnpj,
+        cpf_cnpj=mock_cpf,
         phone="11999999999",
         is_active=True,
         created_at=sample_date,
@@ -37,7 +37,7 @@ def valid_user_entity(mock_password, mock_cpf_cnpj, sample_date):
 
 
 @pytest.fixture
-def valid_list_user_entity(mock_password, mock_cpf_cnpj, sample_date):
+def valid_list_user_entity(mock_password, mock_cpf, mock_cnpj, sample_date):
     """Cria uma lista de entidades de usuário válidas para testes"""
     return [
         UserEntity(
@@ -45,7 +45,7 @@ def valid_list_user_entity(mock_password, mock_cpf_cnpj, sample_date):
             email="usuario@teste.com",
             password=mock_password,
             name="Usuário de Teste",
-            cpf_cnpj=mock_cpf_cnpj,
+            cpf_cnpj=mock_cpf,
             phone="11999999999",
             is_active=True,
             created_at=sample_date,
@@ -56,7 +56,7 @@ def valid_list_user_entity(mock_password, mock_cpf_cnpj, sample_date):
             email="usuario2@teste.com",
             password=mock_password,
             name="Usuário de Teste 2",
-            cpf_cnpj=mock_cpf_cnpj,
+            cpf_cnpj=mock_cnpj,
             phone="11999999998",
             is_active=True,
             created_at=sample_date,
@@ -115,11 +115,20 @@ def mock_password():
 
 
 @pytest.fixture
-def mock_cpf_cnpj():
+def mock_cpf():
     """Mock para o objeto CpfCnpj"""
     mock = Mock(spec=CpfCnpj)
-    mock.value = "529.982.247-25"
+    mock.value = "52998224725"
     mock.__str__ = Mock(return_value="529.982.247-25")
+    return mock
+
+
+@pytest.fixture
+def mock_cnpj():
+    """Mock para o objeto CpfCnpj"""
+    mock = Mock(spec=CpfCnpj)
+    mock.value = "48223283000167"
+    mock.__str__ = Mock(return_value="48.223.283/0001-67")
     return mock
 
 

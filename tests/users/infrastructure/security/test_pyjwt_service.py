@@ -1,8 +1,6 @@
 import json
 from datetime import datetime, timedelta, timezone
-from unittest.mock import MagicMock, patch
-
-import pytest
+from unittest.mock import patch
 
 from app.domain.users.entities.user_entities import UserEntity
 from app.infrastructure.users.security.pyjwt_service import ALGORITHM, SECRET

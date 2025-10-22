@@ -8,14 +8,14 @@ from app.domain.users.value_objects.password import Password
 class TestUserEntity:
     # A fixture valid_user_entity está agora no conftest.py
 
-    def test_create_user_entity(self, valid_user_entity, mock_password, mock_cpf_cnpj, sample_date):
+    def test_create_user_entity(self, valid_user_entity, mock_password, mock_cpf, sample_date):
         """Testa a criação de uma entidade UserEntity"""
         # Assert
         assert valid_user_entity.id == "123e4567-e89b-12d3-a456-426614174000"
         assert valid_user_entity.email == "usuario@teste.com"
         assert valid_user_entity.password == mock_password
         assert valid_user_entity.name == "Usuário de Teste"
-        assert valid_user_entity.cpf_cnpj == mock_cpf_cnpj
+        assert valid_user_entity.cpf_cnpj == mock_cpf
         assert valid_user_entity.phone == "11999999999"
         assert valid_user_entity.is_active is True
         assert valid_user_entity.created_at == sample_date
@@ -38,7 +38,7 @@ class TestUserEntity:
         assert valid_user_entity.updated_at == new_date
         assert valid_user_entity.is_active is False
 
-    def test_user_entity_equality(self, mock_password, mock_cpf_cnpj, sample_date):
+    def test_user_entity_equality(self, mock_password, mock_cpf, sample_date):
         """Testa se dois objetos UserEntity com mesmo ID são considerados iguais"""
         # Arrange
         user1 = UserEntity(
@@ -46,7 +46,7 @@ class TestUserEntity:
             email="usuario@teste.com",
             password=mock_password,
             name="Usuário de Teste",
-            cpf_cnpj=mock_cpf_cnpj,
+            cpf_cnpj=mock_cpf,
             phone="11999999999",
             is_active=True,
             created_at=sample_date,
@@ -58,7 +58,7 @@ class TestUserEntity:
             email="outro@teste.com",  # Email diferente
             password=mock_password,
             name="Outro Nome",  # Nome diferente
-            cpf_cnpj=mock_cpf_cnpj,
+            cpf_cnpj=mock_cpf,
             phone="11988888888",  # Telefone diferente
             is_active=True,
             created_at=sample_date,
@@ -70,7 +70,7 @@ class TestUserEntity:
             email="usuario@teste.com",
             password=mock_password,
             name="Usuário de Teste",
-            cpf_cnpj=mock_cpf_cnpj,
+            cpf_cnpj=mock_cpf,
             phone="11999999999",
             is_active=True,
             created_at=sample_date,
