@@ -10,7 +10,7 @@ class UserModel(Base):
     email = Column(String, unique=True, nullable=False)
     password = Column(String, nullable=False)
     name = Column(String, nullable=False)
-    cpf_cnpj = Column(String, nullable=False)
+    cpf_cnpj = Column(String, nullable=False, unique=True)
     phone = Column(String, nullable=False)
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=func.now())

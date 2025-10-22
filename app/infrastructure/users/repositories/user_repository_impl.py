@@ -31,6 +31,13 @@ class SqlAlchemyUserRepository(UserRepository):
 
         return to_entity(result)
 
+    def read_by_cpf_cnpj(self, cpf_cnpj: str) -> UserEntity | None:
+        stmt = select(UserModel).where(UserModel.cpf_cnpj == cpf_cnpj)
+
+        result = self.session.execute(stmt).scalar()
+
+        return to_entity(result)
+
     def read_by_email(self, email: str) -> UserEntity | None:
         stmt = select(UserModel).where(UserModel.email == email)
 
