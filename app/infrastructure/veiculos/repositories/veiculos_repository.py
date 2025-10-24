@@ -51,20 +51,20 @@ class SqlAlchemyVeiculoRepository(VeiculoRepository):
 
     def update(self, veiculo: VeiculoEntity) -> VeiculoEntity:
         stmt = select(VeiculoModel).where(VeiculoModel.id == veiculo.id)
+        model = self.session.execute(stmt).scalar()
         
-        result = self.session.execute(stmt).scalar()
+        if not model:
+            raise ValueError(f"Veículo com ID {veiculo.id} não encontrado")
         
-        if result:
-            veiculo_dict = veiculo.to_dict()
-            veiculo_dict.pop("updated_at", None)
-            
-            for key, value in veiculo_dict.items():
-                setattr(result, key, value)
-            
-            self.session.commit()
-            self.session.refresh(result)
-            
-            return to_entity(result)
+        model.marca = veiculo.marca
+        model.modelo = veiculo.modelo
+        model.ano = veiculo.ano
+        model.cor = veiculo.cor
+        model.is_active = veiculo.is_active
+        
+        self.session.commit()
+        self.session.refresh(model)
+        return to_entity(model)
 
     def delete(self, veiculo_id: str) -> None:
         stmt = select(VeiculoModel).where(VeiculoModel.id == veiculo_id)
