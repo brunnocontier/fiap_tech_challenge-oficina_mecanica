@@ -28,8 +28,8 @@ class ConnectionSqlAlchemy(ConnectionProtocol):
         session: Session = self.session_factory()
         try:
             yield session
-
         except Exception as error:
             print(str(error))
+            raise
         finally:
             session.close()
