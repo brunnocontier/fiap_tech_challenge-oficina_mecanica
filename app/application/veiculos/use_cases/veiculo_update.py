@@ -1,17 +1,23 @@
 from app.application.veiculos.dtos import VeiculoOutput, VeiculoUpdateInput
-from app.domain.veiculos.exceptions.exceptions import VeiculoNotFoundError
+from app.domain.veiculos.exceptions.exceptions import InvalidPlacaError, VeiculoNotFoundError
 from app.domain.veiculos.repositories.veiculos_repository import VeiculoRepository
+from app.domain.veiculos.value_objects.placa import Placa
 
 
 class VeiculoUpdateUseCase:
     def __init__(self, repo: VeiculoRepository):
         self.repo = repo
 
-    def execute(self, veiculo_id: str, data: VeiculoUpdateInput) -> VeiculoOutput:
-        veiculo = self.repo.read_by_id(veiculo_id)
+    def execute(self, placa: str, data: VeiculoUpdateInput) -> VeiculoOutput:
+        try:
+            placa_vo = Placa(placa)
+        except ValueError as e:
+            raise InvalidPlacaError(f"Formato de placa inválido: {str(e)}")
+
+        veiculo = self.repo.read_by_placa(placa_vo)
 
         if not veiculo:
-            raise VeiculoNotFoundError("Vehicle not found.")
+            raise VeiculoNotFoundError(f"Vehicle with plate {placa} not found.")
 
         # Atualizar apenas campos fornecidos
         if data.marca:

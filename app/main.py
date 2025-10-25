@@ -12,7 +12,7 @@ async def read_health():
 
 
 app.include_router(router=users_router, prefix="/users", tags=["Users"])
-app.include_router(router=veiculos_router, prefix="/veiculos", tags=["Veiculos"])
+app.include_router(router=veiculos_router, prefix="/veiculos", tags=["Veículos"])
 
 
 if __name__ == "__main__":

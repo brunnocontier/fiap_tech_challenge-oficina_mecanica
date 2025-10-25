@@ -82,27 +82,31 @@ async def read_veiculo_by_id(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
 
 
-@router.put("/{veiculo_id}")
+@router.put("/{placa}")
 async def update_veiculo(
-    veiculo_id: str,
+    placa: str,
     payload: VeiculoUpdateSchema,
     use_case: VeiculoUpdateUseCase = Depends(get_update_veiculo_uc),
     token: str = Depends(get_current_user),
 ) -> VeiculoSchema:
     try:
-        result: VeiculoOutput = use_case.execute(veiculo_id=veiculo_id, data=payload.to_dto())
+        result: VeiculoOutput = use_case.execute(placa=placa, data=payload.to_dto())
         return VeiculoSchema.from_dto(result)
     except VeiculoNotFoundError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+    except InvalidPlacaError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
 
-@router.delete("/{veiculo_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/{placa}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_veiculo(
-    veiculo_id: str,
+    placa: str,
     use_case: VeiculoDeleteUseCase = Depends(get_delete_veiculo_uc),
     token: str = Depends(get_current_user),
 ) -> None:
     try:
-        use_case.execute(veiculo_id=veiculo_id)
+        use_case.execute(placa=placa)
     except VeiculoNotFoundError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+    except InvalidPlacaError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
