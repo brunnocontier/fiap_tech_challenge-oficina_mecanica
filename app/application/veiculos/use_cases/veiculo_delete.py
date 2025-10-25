@@ -1,3 +1,4 @@
+from app.domain.veiculos.exceptions.exceptions import VeiculoNotFoundError
 from app.domain.veiculos.repositories.veiculos_repository import VeiculoRepository
 
 
@@ -9,6 +10,6 @@ class VeiculoDeleteUseCase:
         veiculo = self.repo.read_by_id(veiculo_id)
 
         if not veiculo:
-            raise ValueError("Veículo não encontrado")
+            raise VeiculoNotFoundError("Vehicle not found.")
 
         self.repo.delete(veiculo_id)

@@ -1,4 +1,5 @@
 from app.application.veiculos.dtos import VeiculoOutput
+from app.domain.veiculos.exceptions.exceptions import VeiculoNotFoundError
 from app.domain.veiculos.repositories.veiculos_repository import VeiculoRepository
 from app.domain.veiculos.value_objects.placa import Placa
 
@@ -11,7 +12,7 @@ class VeiculoReadByPlacaUseCase:
         veiculo = self.repo.read_by_placa(Placa(placa))
 
         if not veiculo:
-            raise ValueError("Veículo não encontrado")
+            raise VeiculoNotFoundError("Vehicle not found.")
 
         return VeiculoOutput(
             id=veiculo.id,

@@ -1,4 +1,5 @@
 from app.application.veiculos.dtos import VeiculoOutput
+from app.domain.veiculos.exceptions.exceptions import VeiculoNotFoundError
 from app.domain.veiculos.repositories.veiculos_repository import VeiculoRepository
 
 
@@ -10,7 +11,7 @@ class VeiculoReadByIdUseCase:
         veiculo = self.repo.read_by_id(veiculo_id)
 
         if not veiculo:
-            raise ValueError("Veículo não encontrado")
+            raise VeiculoNotFoundError("Vehicle not found.")
 
         return VeiculoOutput(
             id=veiculo.id,

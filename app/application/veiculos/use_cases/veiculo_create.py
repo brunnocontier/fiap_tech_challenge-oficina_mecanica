@@ -2,6 +2,7 @@ import uuid
 
 from app.application.veiculos.dtos import VeiculoCreateInput, VeiculoOutput
 from app.domain.veiculos.entities.veiculos_entity import VeiculoEntity
+from app.domain.veiculos.exceptions.exceptions import VeiculoAlreadyExistsError
 from app.domain.veiculos.repositories.veiculos_repository import VeiculoRepository
 from app.domain.veiculos.value_objects.placa import Placa
 
@@ -13,7 +14,7 @@ class VeiculoCreateUseCase:
     def execute(self, data: VeiculoCreateInput) -> VeiculoOutput:
         existing = self.repo.read_by_placa(Placa(data.placa))
         if existing:
-            raise ValueError(f"Veículo com placa {data.placa} já cadastrado")
+            raise VeiculoAlreadyExistsError("Vehicle with this plate already exists.")
 
         veiculo = VeiculoEntity(
             id=str(uuid.uuid4()),

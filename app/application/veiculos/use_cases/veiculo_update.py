@@ -1,4 +1,5 @@
 from app.application.veiculos.dtos import VeiculoOutput, VeiculoUpdateInput
+from app.domain.veiculos.exceptions.exceptions import VeiculoNotFoundError
 from app.domain.veiculos.repositories.veiculos_repository import VeiculoRepository
 
 
@@ -10,7 +11,7 @@ class VeiculoUpdateUseCase:
         veiculo = self.repo.read_by_id(veiculo_id)
 
         if not veiculo:
-            raise ValueError("Veículo não encontrado")
+            raise VeiculoNotFoundError("Vehicle not found.")
 
         # Atualizar apenas campos fornecidos
         if data.marca:
