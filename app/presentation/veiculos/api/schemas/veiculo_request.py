@@ -11,7 +11,7 @@ class VeiculoCreateSchema(BaseModel):
     modelo: str
     ano: int
     cor: str
-    user_id: Optional[str] = None
+    cpf_cnpj_cliente: Optional[str] = None
 
     @field_validator("placa")
     @classmethod
@@ -33,6 +33,14 @@ class VeiculoCreateSchema(BaseModel):
         if v < 1900 or v > 2100:
             raise ValueError("Ano deve estar entre 1900 e 2100")
         return v
+    
+    @field_validator("cpf_cnpj_cliente")
+    @classmethod
+    def validate_cpf_cnpj(cls, v: Optional[str]) -> Optional[str]:
+        """Valida formato do CPF/CNPJ se fornecido"""
+        if v is not None and len(v.strip()) == 0:
+            raise ValueError("CPF/CNPJ não pode ser vazio")
+        return v.strip() if v else None
 
     def to_dto(self) -> VeiculoCreateInput:
         return VeiculoCreateInput(

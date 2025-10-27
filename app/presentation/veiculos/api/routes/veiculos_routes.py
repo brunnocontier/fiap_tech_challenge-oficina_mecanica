@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from app.application.veiculos.dtos import VeiculoOutput
+from app.application.veiculos.dtos import VeiculoCreateInput, VeiculoOutput 
 from app.application.veiculos.use_cases import (
     VeiculoCreateUseCase,
     VeiculoDeleteUseCase,
@@ -9,6 +9,7 @@ from app.application.veiculos.use_cases import (
     VeiculoReadByPlacaUseCase,
     VeiculoUpdateUseCase,
 )
+from app.domain.users.exceptions.exceptions import UserNotFoundError
 from app.domain.veiculos.exceptions.exceptions import (
     InvalidPlacaError,
     VeiculoAlreadyExistsError,
@@ -35,10 +36,25 @@ async def create_veiculo(
     token: str = Depends(get_current_user),
 ) -> VeiculoSchema:
     try:
-        result: VeiculoOutput = use_case.execute(data=payload.to_dto())
+        dto = VeiculoCreateInput(
+            placa=payload.placa,
+            marca=payload.marca,
+            modelo=payload.modelo,
+            ano=payload.ano,
+            cor=payload.cor,
+            user_id=None,
+        )
+
+        result: VeiculoOutput = use_case.execute(
+            data=dto,
+            cpf_cnpj_cliente=payload.cpf_cnpj_cliente
+        )
+        
         return VeiculoSchema.from_dto(result)
     except VeiculoAlreadyExistsError as e:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e))
+    except UserNotFoundError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
     except InvalidPlacaError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     except Exception as e:

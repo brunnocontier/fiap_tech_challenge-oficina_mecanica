@@ -12,6 +12,7 @@ from app.application.veiculos.use_cases import (
 from app.core.db import string_connection
 from app.infrastructure.database.connection import ConnectionSqlAlchemy
 from app.infrastructure.veiculos.repositories.veiculos_repository import SqlAlchemyVeiculoRepository
+from app.presentation.users.api.dependencies.dependencies import get_user_repository
 
 db_connection = ConnectionSqlAlchemy(string_connection=string_connection)
 
@@ -23,8 +24,8 @@ def get_veiculo_repository(session: Session = Depends(get_db_connection)):
     return SqlAlchemyVeiculoRepository(session=session)
 
 
-def get_create_veiculo_uc(repository=Depends(get_veiculo_repository)) -> VeiculoCreateUseCase:
-    return VeiculoCreateUseCase(repo=repository)
+def get_create_veiculo_uc(repository=Depends(get_veiculo_repository), user_repo=Depends(get_user_repository)) -> VeiculoCreateUseCase:
+    return VeiculoCreateUseCase(repo=repository, user_repo=user_repo)
 
 
 def get_read_all_veiculo_uc(repository=Depends(get_veiculo_repository)) -> VeiculoReadAllUseCase:
