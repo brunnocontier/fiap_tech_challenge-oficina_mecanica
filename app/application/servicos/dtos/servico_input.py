@@ -2,8 +2,6 @@
 from dataclasses import dataclass
 from typing import Optional
 from decimal import Decimal
-from uuid import UUID
-
 
 @dataclass
 class ServicoCreateInput:
