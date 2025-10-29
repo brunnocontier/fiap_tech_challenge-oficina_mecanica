@@ -19,41 +19,9 @@ from app.application.estoque.dtos.estoque_dto import (
     EstoqueResumoOutput,
 )
 from app.application.estoque.use_cases.estoque_use_case import EstoqueUseCase
-from app.infrastructure.estoque.repositories.estoque_repository import EstoqueRepositoryImpl
+from app.presentation.estoque.api.dependencies.estoque_dependencies import get_estoque_use_case, get_current_user
 
 router = APIRouter()
-
-
-async def get_estoque_use_case() -> EstoqueUseCase:
-    # TODO: Implement proper async dependency injection
-    # For now, creating a basic mock implementation to avoid NoneType errors
-    from app.domain.estoque.repositories.estoque_repository import EstoqueRepositoryInterface
-    from typing import List, Optional
-    from uuid import UUID
-    from app.domain.estoque.entities.estoque_entity import EstoqueEntity
-    
-    class MockEstoqueRepository(EstoqueRepositoryInterface):
-        async def create(self, estoque: EstoqueEntity) -> EstoqueEntity:
-            raise HTTPException(status_code=501, detail="Repository not implemented")
-        async def get_by_id(self, estoque_id: UUID) -> Optional[EstoqueEntity]:
-            raise HTTPException(status_code=501, detail="Repository not implemented")
-        async def get_by_codigo(self, codigo: str) -> Optional[EstoqueEntity]:
-            raise HTTPException(status_code=501, detail="Repository not implemented")
-        async def get_all(self, skip: int = 0, limit: int = 100, categoria: Optional[str] = None, ativo: bool = True) -> List[EstoqueEntity]:
-            raise HTTPException(status_code=501, detail="Repository not implemented")
-        async def update(self, estoque: EstoqueEntity) -> EstoqueEntity:
-            raise HTTPException(status_code=501, detail="Repository not implemented")
-        async def delete(self, estoque_id: UUID) -> bool:
-            raise HTTPException(status_code=501, detail="Repository not implemented")
-        async def get_estoque_baixo(self) -> List[EstoqueEntity]:
-            raise HTTPException(status_code=501, detail="Repository not implemented")
-        async def search_by_name(self, nome: str) -> List[EstoqueEntity]:
-            raise HTTPException(status_code=501, detail="Repository not implemented")
-        async def count_total(self, categoria: Optional[str] = None, ativo: bool = True) -> int:
-            raise HTTPException(status_code=501, detail="Repository not implemented")
-    
-    mock_repository = MockEstoqueRepository()
-    return EstoqueUseCase(mock_repository)
 
 
 @router.post(
@@ -66,27 +34,12 @@ async def get_estoque_use_case() -> EstoqueUseCase:
 async def criar_item(
     data: EstoqueCreateInput,
     use_case: EstoqueUseCase = Depends(get_estoque_use_case),
+    token: str = Depends(get_current_user),
 ):
     try:
         return await use_case.criar_item_estoque(data)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-
-
-@router.get(
-    "/{item_id}",
-    response_model=EstoqueOutput,
-    summary="Obter item por ID",
-    description="Obtém detalhes de um item específico do estoque",
-)
-async def obter_item_por_id(
-    item_id: UUID,
-    use_case: EstoqueUseCase = Depends(get_estoque_use_case),
-):
-    item = await use_case.obter_item_por_id(item_id)
-    if not item:
-        raise HTTPException(status_code=404, detail="Item não encontrado")
-    return item
 
 
 @router.get(
@@ -98,6 +51,7 @@ async def obter_item_por_id(
 async def obter_item_por_codigo(
     codigo: str,
     use_case: EstoqueUseCase = Depends(get_estoque_use_case),
+    token: str = Depends(get_current_user),
 ):
     item = await use_case.obter_item_por_codigo(codigo)
     if not item:
@@ -107,35 +61,33 @@ async def obter_item_por_codigo(
 
 @router.get(
     "/",
-    response_model=EstoqueListaOutput,
+    response_model=List[EstoqueOutput],
     summary="Listar itens do estoque",
-    description="Lista itens do estoque com paginação e filtros",
+    description="Lista todos os itens do estoque com filtros",
 )
 async def listar_itens(
-    page: int = Query(1, ge=1, description="Número da página"),
-    size: int = Query(50, ge=1, le=100, description="Itens por página"),
     categoria: Optional[str] = Query(None, description="Filtrar por categoria"),
     ativo: bool = Query(True, description="Filtrar por status ativo"),
     use_case: EstoqueUseCase = Depends(get_estoque_use_case),
+    token: str = Depends(get_current_user),
 ):
-    return await use_case.listar_itens(
-        page=page, size=size, categoria=categoria, ativo=ativo
-    )
+    return await use_case.listar_itens(categoria=categoria, ativo=ativo)
 
 
 @router.put(
-    "/{item_id}",
+    "/codigo/{codigo}",
     response_model=EstoqueOutput,
     summary="Atualizar item do estoque",
-    description="Atualiza informações de um item do estoque",
+    description="Atualiza informações de um item do estoque pelo código",
 )
 async def atualizar_item(
-    item_id: UUID,
+    codigo: str,
     data: EstoqueUpdateInput,
     use_case: EstoqueUseCase = Depends(get_estoque_use_case),
+    token: str = Depends(get_current_user),
 ):
     try:
-        item = await use_case.atualizar_item(item_id, data)
+        item = await use_case.atualizar_item_por_codigo(codigo, data)
         if not item:
             raise HTTPException(status_code=404, detail="Item não encontrado")
         return item
@@ -153,6 +105,7 @@ async def movimentar_estoque(
     item_id: UUID,
     movimentacao: EstoqueMovimentacaoInput,
     use_case: EstoqueUseCase = Depends(get_estoque_use_case),
+    token: str = Depends(get_current_user),
 ):
     try:
         item = await use_case.movimentar_estoque(item_id, movimentacao)
@@ -164,16 +117,17 @@ async def movimentar_estoque(
 
 
 @router.delete(
-    "/{item_id}",
+    "/codigo/{codigo}",
     status_code=status.HTTP_204_NO_CONTENT,
     summary="Desativar item do estoque",
-    description="Desativa um item do estoque (soft delete)",
+    description="Desativa um item do estoque pelo código (soft delete)",
 )
 async def deletar_item(
-    item_id: UUID,
+    codigo: str,
     use_case: EstoqueUseCase = Depends(get_estoque_use_case),
+    token: str = Depends(get_current_user),
 ):
-    success = await use_case.deletar_item(item_id)
+    success = await use_case.deletar_item_por_codigo(codigo)
     if not success:
         raise HTTPException(status_code=404, detail="Item não encontrado")
 
@@ -186,6 +140,7 @@ async def deletar_item(
 )
 async def alertas_estoque_baixo(
     use_case: EstoqueUseCase = Depends(get_estoque_use_case),
+    token: str = Depends(get_current_user),
 ):
     return await use_case.obter_alertas_estoque_baixo()
 
@@ -199,5 +154,6 @@ async def alertas_estoque_baixo(
 async def buscar_por_nome(
     nome: str,
     use_case: EstoqueUseCase = Depends(get_estoque_use_case),
+    token: str = Depends(get_current_user),
 ):
     return await use_case.buscar_itens_por_nome(nome)

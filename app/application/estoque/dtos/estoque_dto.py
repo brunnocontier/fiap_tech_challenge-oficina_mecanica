@@ -64,6 +64,25 @@ class EstoqueOutput:
     updated_at: Optional[datetime] = None
     ativo: bool = True
 
+    @classmethod
+    def from_entity(cls, entity: EstoqueEntity) -> 'EstoqueOutput':
+        return cls(
+            id=str(entity.id),
+            codigo=str(entity.codigo),
+            nome=entity.nome,
+            descricao=entity.descricao,
+            categoria=entity.categoria,
+            preco_unitario=entity.preco_unitario,
+            quantidade_disponivel=entity.quantidade_disponivel,
+            quantidade_minima=entity.quantidade_minima,
+            unidade_medida=entity.unidade_medida,
+            fornecedor=entity.fornecedor,
+            data_ultima_movimentacao=entity.data_ultima_movimentacao,
+            ativo=entity.ativo,
+            created_at=entity.created_at,
+            updated_at=entity.updated_at,
+        )
+
 @dataclass
 class EstoqueResumoOutput:
     id: str

@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Optional
 from uuid import UUID, uuid4
@@ -36,7 +36,7 @@ class EstoqueEntity:
         unidade_medida: str,
         fornecedor: Optional[str] = None,
     ) -> "EstoqueEntity":
-        now = datetime.now(datetime.UTC)
+        now = datetime.now(timezone.utc)
         return cls(
             id=uuid4(),
             codigo=CodigoProduto(codigo),
@@ -60,8 +60,8 @@ class EstoqueEntity:
             raise ValueError("Quantidade deve ser positiva")
         
         self.quantidade_disponivel += quantidade
-        self.data_ultima_movimentacao = datetime.now(datetime.UTC)
-        self.updated_at = datetime.now(datetime.UTC)
+        self.data_ultima_movimentacao = datetime.now(timezone.utc)
+        self.updated_at = datetime.now(timezone.utc)
 
     def remover_estoque(self, quantidade: int) -> None:
         """Remove quantidade do estoque"""
@@ -72,8 +72,8 @@ class EstoqueEntity:
             raise ValueError("Estoque insuficiente")
         
         self.quantidade_disponivel -= quantidade
-        self.data_ultima_movimentacao = datetime.now(datetime.UTC)
-        self.updated_at = datetime.now(datetime.UTC)
+        self.data_ultima_movimentacao = datetime.now(timezone.utc)
+        self.updated_at = datetime.now(timezone.utc)
 
     def is_estoque_baixo(self) -> bool:
         """Verifica se o estoque está abaixo do mínimo"""
@@ -85,7 +85,7 @@ class EstoqueEntity:
             raise ValueError("Preço deve ser positivo")
         
         self.preco_unitario = novo_preco
-        self.updated_at = datetime.now(datetime.UTC)
+        self.updated_at = datetime.now(timezone.utc)
 
     def atualizar_informacoes(
         self,
@@ -112,4 +112,4 @@ class EstoqueEntity:
         if fornecedor is not None:
             self.fornecedor = fornecedor
         
-        self.updated_at = datetime.now(datetime.UTC)
+        self.updated_at = datetime.now(timezone.utc)
