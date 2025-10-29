@@ -1,6 +1,6 @@
 import uuid
 
-from sqlalchemy import Boolean, Column, DateTime, Enum, String, func
+from sqlalchemy import Boolean, Column, DateTime, String, func
 
 from app.core.db.db_config import Base
 
@@ -15,6 +15,6 @@ class UserModel(Base):
     cpf_cnpj = Column(String, nullable=False, unique=True)
     phone = Column(String, nullable=False)
     is_active = Column(Boolean, default=True)
-    role = Column(Enum("ADMIN", "CLIENT", name="user_roles"), nullable=False, default="CLIENT")
+    role = Column(String, nullable=False, default="CLIENT")
     created_at = Column(DateTime, default=func.now())
     updated_at = Column(DateTime, onupdate=func.now())
