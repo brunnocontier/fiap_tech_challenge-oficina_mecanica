@@ -134,3 +134,11 @@ def mock_veiculo_model(sample_date):
     mock.created_at = sample_date
     mock.updated_at = sample_date
     return mock
+
+@pytest.fixture
+def mock_veiculo_repository():
+    """Mock do repositório de veículos"""
+    mock = Mock(spec=VeiculoRepository)
+    # Configurar o novo método
+    mock.read_by_user_id = Mock(return_value=[])  # Por padrão retorna lista vazia
+    return mock

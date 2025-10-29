@@ -7,6 +7,7 @@ from app.application.veiculos.use_cases import (
     VeiculoReadAllUseCase,
     VeiculoReadByIdUseCase,
     VeiculoReadByPlacaUseCase,
+    VeiculoReadByProprietarioUseCase,
     VeiculoUpdateUseCase,
 )
 from app.domain.users.exceptions.exceptions import UserNotFoundError
@@ -22,6 +23,7 @@ from app.presentation.veiculos.api.dependencies.dependencies import (
     get_read_all_veiculo_uc,
     get_read_by_id_veiculo_uc,
     get_read_by_placa_veiculo_uc,
+    get_read_by_proprietario_uc,
     get_update_veiculo_uc,
 )
 from app.presentation.veiculos.api.schemas.veiculo_request import VeiculoCreateSchema, VeiculoUpdateSchema
@@ -97,6 +99,26 @@ async def read_veiculo_by_id(
     except VeiculoNotFoundError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
 
+@router.get("/proprietario/{cpf_cnpj}", response_model=list[VeiculoSchema])
+async def read_veiculos_by_proprietario(
+    cpf_cnpj: str,
+    use_case: VeiculoReadByProprietarioUseCase = Depends(get_read_by_proprietario_uc),
+    current_user: str = Depends(get_current_user)
+) -> list[VeiculoSchema]:
+    try:
+        veiculos = use_case.execute(cpf_cnpj=cpf_cnpj)
+        return [VeiculoSchema.from_dto(v) for v in veiculos]
+        
+    except UserNotFoundError as e:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(e)
+        )
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(e)
+        )
 
 @router.put("/{placa}")
 async def update_veiculo(

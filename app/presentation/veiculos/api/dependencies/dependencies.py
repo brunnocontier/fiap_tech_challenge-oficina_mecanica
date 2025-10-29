@@ -7,6 +7,7 @@ from app.application.veiculos.use_cases import (
     VeiculoReadAllUseCase,
     VeiculoReadByIdUseCase,
     VeiculoReadByPlacaUseCase,
+    VeiculoReadByProprietarioUseCase,
     VeiculoUpdateUseCase,
 )
 from app.core.db import string_connection
@@ -38,6 +39,9 @@ def get_read_by_id_veiculo_uc(repository=Depends(get_veiculo_repository)) -> Vei
 
 def get_read_by_placa_veiculo_uc(repository=Depends(get_veiculo_repository)) -> VeiculoReadByPlacaUseCase:
     return VeiculoReadByPlacaUseCase(repo=repository)
+
+def get_read_by_proprietario_uc(repository=Depends(get_veiculo_repository), user_repo=Depends(get_user_repository)) -> VeiculoReadByProprietarioUseCase:
+    return VeiculoReadByProprietarioUseCase(repo=repository, user_repo=user_repo)
 
 
 def get_update_veiculo_uc(repository=Depends(get_veiculo_repository)) -> VeiculoUpdateUseCase:
