@@ -59,6 +59,9 @@ class SqlAlchemyUserRepository(UserRepository):
             for key, value in user_dict.items():
                 setattr(result, key, value)
 
+            if user.password:
+                result.password = user.password.hashed_value
+
             self.session.commit()
 
     def delete(self, user_id: str) -> None:

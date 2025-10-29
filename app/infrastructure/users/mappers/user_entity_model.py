@@ -19,6 +19,7 @@ def to_entity(model: Optional[UserModel]) -> Optional[UserEntity]:
         cpf_cnpj=CpfCnpj(model.cpf_cnpj),
         phone=model.phone,
         is_active=model.is_active,
+        role=model.role,
         created_at=model.created_at,
         updated_at=model.updated_at,
     )
@@ -34,6 +35,7 @@ def to_model(entity: UserEntity) -> UserModel:
         cpf_cnpj=entity.cpf_cnpj.value if entity.cpf_cnpj else "",
         phone=entity.phone,
         is_active=entity.is_active,
+        role=entity.role,
         created_at=entity.created_at,
         updated_at=entity.updated_at,
     )
