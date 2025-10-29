@@ -29,6 +29,7 @@ class UserCreateUseCase:
             cpf_cnpj=CpfCnpj(value=user_data.cpf_cnpj) if user_data.cpf_cnpj else None,
             phone=user_data.phone if user_data.phone else None,
             is_active=True,
+            role=user_data.role,
         )
 
         self.repo.create(user=user_entity)
@@ -40,6 +41,7 @@ class UserCreateUseCase:
             cpf_cnpj=user_entity.cpf_cnpj.value if user_entity.cpf_cnpj else None,
             phone=user_entity.phone,
             is_active=user_entity.is_active,
+            role=user_entity.role,
             created_at=user_entity.created_at,
             updated_at=user_entity.updated_at,
         )

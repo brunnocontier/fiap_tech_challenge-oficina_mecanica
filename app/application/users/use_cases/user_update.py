@@ -32,6 +32,7 @@ class UserUpdateUseCase:
             cpf_cnpj=user.cpf_cnpj.value if user.cpf_cnpj else None,
             phone=user.phone,
             is_active=user.is_active,
+            role=user.role,
             created_at=user.created_at,
             updated_at=user.updated_at,
         )

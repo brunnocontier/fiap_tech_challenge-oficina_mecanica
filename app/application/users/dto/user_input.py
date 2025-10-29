@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Optional
+from typing import Literal, Optional
 
 
 @dataclass
@@ -9,6 +9,7 @@ class UserCreateInput:
     name: str
     cpf_cnpj: Optional[str] = None
     phone: Optional[str] = None
+    role: Literal["ADMIN", "CLIENT"] = "CLIENT"
 
 
 @dataclass

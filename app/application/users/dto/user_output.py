@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional
+from typing import Literal, Optional
 
 
 @dataclass
@@ -8,6 +8,7 @@ class UserOutput:
     id: str
     email: str
     name: str
+    role: Literal["ADMIN", "CLIENT"]
     cpf_cnpj: Optional[str] = None
     phone: Optional[str] = None
     is_active: bool = True
