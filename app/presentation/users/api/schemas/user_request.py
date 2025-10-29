@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, field_validator
 
@@ -31,6 +31,7 @@ class UserCreateSchema(BaseModel):
     name: str
     cpf_cnpj: str
     phone: str
+    role: Literal["ADMIN", "CLIENT"] = "CLIENT"
 
     def to_dto(self) -> UserCreateInput:
         return UserCreateInput(

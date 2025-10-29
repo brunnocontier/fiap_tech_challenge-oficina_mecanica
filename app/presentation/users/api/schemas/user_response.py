@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel
 
@@ -13,6 +13,7 @@ class UserSchema(BaseModel):
     cpf_cnpj: Optional[str] = None
     phone: Optional[str] = None
     is_active: bool
+    role: Literal["ADMIN", "CLIENT"]
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 
@@ -25,6 +26,7 @@ class UserSchema(BaseModel):
             cpf_cnpj=dto.cpf_cnpj,
             phone=dto.phone,
             is_active=dto.is_active,
+            role=dto.role,
             created_at=dto.created_at,
             updated_at=dto.updated_at,
         )
@@ -49,6 +51,7 @@ class UserAuthenticateSchema(BaseModel):
                 cpf_cnpj=dto.user.cpf_cnpj,
                 phone=dto.user.phone,
                 is_active=dto.user.is_active,
+                role=dto.user.role,
                 created_at=dto.user.created_at,
                 updated_at=dto.user.updated_at,
             ),
