@@ -31,6 +31,7 @@ def valid_user_entity(mock_password, mock_cpf, sample_date):
         cpf_cnpj=mock_cpf,
         phone="11999999999",
         is_active=True,
+        role="ADMIN",
         created_at=sample_date,
         updated_at=sample_date,
     )
@@ -48,6 +49,7 @@ def valid_list_user_entity(mock_password, mock_cpf, mock_cnpj, sample_date):
             cpf_cnpj=mock_cpf,
             phone="11999999999",
             is_active=True,
+            role="ADMIN",
             created_at=sample_date,
             updated_at=sample_date,
         ),
@@ -59,6 +61,7 @@ def valid_list_user_entity(mock_password, mock_cpf, mock_cnpj, sample_date):
             cpf_cnpj=mock_cnpj,
             phone="11999999998",
             is_active=True,
+            role="CLIENT",
             created_at=sample_date,
             updated_at=sample_date,
         ),
@@ -76,6 +79,7 @@ def mock_user_model(sample_date):
     mock.cpf_cnpj = "529.982.247-25"
     mock.phone = "11999999999"
     mock.is_active = True
+    mock.role = "ADMIN"
     mock.created_at = sample_date
     mock.updated_at = sample_date
     return mock

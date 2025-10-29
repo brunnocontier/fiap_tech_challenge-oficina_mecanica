@@ -27,6 +27,7 @@ class TestUserResponseSchemas:
             cpf_cnpj="529.982.247-25",
             phone="11999999999",
             is_active=True,
+            role="ADMIN",
             created_at=sample_date,
             updated_at=sample_date,
         )
@@ -49,6 +50,7 @@ class TestUserResponseSchemas:
         assert schema.cpf_cnpj == user_output_dto.cpf_cnpj
         assert schema.phone == user_output_dto.phone
         assert schema.is_active == user_output_dto.is_active
+        assert schema.role == user_output_dto.role
         assert schema.created_at == user_output_dto.created_at
         assert schema.updated_at == user_output_dto.updated_at
 
@@ -62,6 +64,7 @@ class TestUserResponseSchemas:
             "cpf_cnpj": "529.982.247-25",
             "phone": "11999999999",
             "is_active": True,
+            "role": "ADMIN",
             "created_at": sample_date,
             "updated_at": sample_date,
         }
@@ -76,6 +79,7 @@ class TestUserResponseSchemas:
         assert schema.cpf_cnpj == data["cpf_cnpj"]
         assert schema.phone == data["phone"]
         assert schema.is_active == data["is_active"]
+        assert schema.role == data["role"]
         assert schema.created_at == data["created_at"]
         assert schema.updated_at == data["updated_at"]
 
@@ -87,6 +91,7 @@ class TestUserResponseSchemas:
             "email": "usuario@teste.com",
             "name": "Usuário de Teste",
             "is_active": True,
+            "role": "ADMIN",
         }
 
         # Act
@@ -99,6 +104,7 @@ class TestUserResponseSchemas:
         assert schema.cpf_cnpj is None
         assert schema.phone is None
         assert schema.is_active == data["is_active"]
+        assert schema.role == data["role"]
         assert schema.created_at is None
         assert schema.updated_at is None
 
@@ -128,6 +134,7 @@ class TestUserResponseSchemas:
         assert schema.user.cpf_cnpj == user_auth_output_dto.user.cpf_cnpj
         assert schema.user.phone == user_auth_output_dto.user.phone
         assert schema.user.is_active == user_auth_output_dto.user.is_active
+        assert schema.user.role == user_auth_output_dto.user.role
         assert schema.user.created_at == user_auth_output_dto.user.created_at
         assert schema.user.updated_at == user_auth_output_dto.user.updated_at
         assert schema.token.access_token == user_auth_output_dto.token.access_token
@@ -143,6 +150,7 @@ class TestUserResponseSchemas:
             "cpf_cnpj": "529.982.247-25",
             "phone": "11999999999",
             "is_active": True,
+            "role": "ADMIN",
             "created_at": sample_date,
             "updated_at": sample_date,
         }
@@ -163,6 +171,7 @@ class TestUserResponseSchemas:
         assert schema.user.cpf_cnpj == user_data["cpf_cnpj"]
         assert schema.user.phone == user_data["phone"]
         assert schema.user.is_active == user_data["is_active"]
+        assert schema.user.role == user_data["role"]
         assert schema.user.created_at == user_data["created_at"]
         assert schema.user.updated_at == user_data["updated_at"]
         assert schema.token.access_token == token_data["access_token"]
