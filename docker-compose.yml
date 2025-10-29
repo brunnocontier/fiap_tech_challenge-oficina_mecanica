@@ -5,6 +5,8 @@ services:
       - "9999:9999"
     volumes:
       - .:/app
+    networks:
+      - backend_network
     environment:
       - DB_DRIVER=${DB_DRIVER}
       - DB_USER=${DB_USER}
@@ -15,18 +17,34 @@ services:
       - JWT_SECRET_KEY=${JWT_SECRET_KEY}
       - JWT_ALGORITHM=${JWT_ALGORITHM}
       - JWT_EXPIRE_MINUTES=${JWT_EXPIRE_MINUTES}
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   postgres:
     image: postgres:13
     hostname: postgres
+    container_name: postgres
     environment:
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
       - POSTGRES_DB=${DB_NAME}
     ports:
       - "5432:5432"
+    networks:
+      - backend_network
     volumes:
       - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   db_data:
+
+
+networks:
+  backend_network:
+    driver: bridge
