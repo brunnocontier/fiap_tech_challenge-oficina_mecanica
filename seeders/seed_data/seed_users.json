@@ -1,0 +1,34 @@
+[
+    {
+        "model": "app.infrastructure.users.db.models.user_model.UserModel",
+        "data": [
+            {
+                "email": "atendente@exemplo.com",
+                "password": "$2b$12$75e1Q52mrZcAxIS782rpzOvihBDo3KGlG1RR/A.zEi.vTkA.wW50q",
+                "name": "atendente",
+                "cpf_cnpj": "86906689002",
+                "phone": "11999999999",
+                "is_active": true,
+                "role": "ADMIN"
+            },
+            {
+                "email": "cliente@exemplo.com",
+                "password": "$12$i4oLRLlS0RfLAhT.TUIYue3vGGhAGfA.AytnAcxv4M8L.6kXG.yRi",
+                "name": "cliente",
+                "cpf_cnpj": "47332865033",
+                "phone": "11999999998",
+                "is_active": true,
+                "role": "CLIENT"
+            },
+            {
+                "email": "cliente2@exemplo.com",
+                "password": "$2b$12$03v2RQhnPJuygyFL1inWqesb87ah/2DuXLaEe1u1PldhKsV/3SGbC",
+                "name": "cliente2",
+                "cpf_cnpj": "49698456000166",
+                "phone": "11999999997",
+                "is_active": true,
+                "role": "CLIENT"
+            }
+        ]
+    }
+]
