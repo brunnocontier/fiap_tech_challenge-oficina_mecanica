@@ -9,6 +9,7 @@ class ServicoCreateInput:
 	descricao_servico: str
 	preco_servico: Decimal
 	prazo_servico: int  # dias úteis
+	user_id: Optional[str] = None
 	is_active: bool = True
 
 
