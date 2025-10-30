@@ -1,7 +1,7 @@
 import uvicorn
 
 from app.core.api.app_factory import create_app
-from app.presentation import users_router, veiculos_router, estoque_router
+from app.presentation import users_router, veiculos_router, estoque_router, servicos_router
 
 app = create_app()
 
@@ -14,6 +14,7 @@ async def read_health():
 app.include_router(router=users_router, prefix="/users", tags=["Users"])
 app.include_router(router=veiculos_router, prefix="/veiculos", tags=["Veículos"])
 app.include_router(router=estoque_router, prefix="/estoque", tags=["Estoque"])
+app.include_router(router=servicos_router, prefix="/servicos", tags=["Serviços"])
 
 
 if __name__ == "__main__":

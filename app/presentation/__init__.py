@@ -2,5 +2,6 @@
 from app.presentation.users.api.routers.users_routers import router as users_router
 from app.presentation.veiculos.api.routes.veiculos_routes import router as veiculos_router
 from app.presentation.estoque.api.routes.estoque_routes import router as estoque_router
+from app.presentation.servicos.api.routes.servicos_routes import router as servicos_router
 
-__all__ = ["users_router", "veiculos_router", "estoque_router"]
+__all__ = ["users_router", "veiculos_router", "estoque_router", "servicos_router"]
