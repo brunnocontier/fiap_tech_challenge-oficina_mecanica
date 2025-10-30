@@ -12,10 +12,10 @@ class ServicoReadAllUseCase:
 		return [
 			ServicoOutput(
 				id=s.id,
-				codigo=s.codigo,
-				nome=s.nome,
-				descricao=s.descricao,
-				preco=s.preco,
+				nome_servico=s.nome_servico,
+                descricao_servico=s.descricao_servico,
+				preco_servico=s.preco_servico,
+                prazo_servico=s.prazo_servico,
 				user_id=s.user_id,
 				is_active=s.is_active,
 				created_at=s.created_at,

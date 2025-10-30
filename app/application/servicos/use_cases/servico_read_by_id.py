@@ -15,10 +15,10 @@ class ServicoReadByIdUseCase:
 
 		return ServicoOutput(
 			id=servico.id,
-			codigo=servico.codigo,
-			nome=servico.nome,
-			descricao=servico.descricao,
-			preco=servico.preco,
+			nome_servico=servico.nome_servico,
+			descricao_servico=servico.descricao_servico,
+			preco_servico=servico.preco_servico,
+			prazo_servico=servico.prazo_servico,
 			user_id=servico.user_id,
 			is_active=servico.is_active,
 			created_at=servico.created_at,

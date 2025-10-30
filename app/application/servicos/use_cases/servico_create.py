@@ -14,7 +14,7 @@ class ServicoCreateUseCase:
 		self.user_repo = user_repo
 
 	def execute(self, data: ServicoCreateInput, cpf_cnpj_cliente: str | None = None) -> ServicoOutput:
-		existing = self.repo.read_by_codigo(data.codigo)
+		existing = self.repo.read_by_id(data.id)
 		if existing:
 			raise ServicoAlreadyExistsError("Service with this code already exists.")
 
@@ -28,10 +28,10 @@ class ServicoCreateUseCase:
 
 		servico = ServicoEntity(
 			id=str(uuid.uuid4()),
-			codigo=data.codigo,
-			nome=data.nome,
-			descricao=data.descricao,
-			preco=data.preco,
+			nome_servico=data.nome_servico,
+			descricao_servico=data.descricao_servico,
+			preco_servico=data.preco_servico,
+			prazo_servico=data.prazo_servico,
 			user_id=user_id,
 			is_active=True,
 		)
@@ -40,10 +40,10 @@ class ServicoCreateUseCase:
 
 		return ServicoOutput(
 			id=created.id,
-			codigo=created.codigo,
-			nome=created.nome,
-			descricao=created.descricao,
-			preco=created.preco,
+			nome_servico=created.nome_servico,
+			descricao_servico=created.descricao_servico,
+			preco_servico=created.preco_servico,
+			prazo_servico=created.prazo_servico,
 			user_id=created.user_id,
 			is_active=created.is_active,
 			created_at=created.created_at,

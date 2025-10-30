@@ -7,7 +7,7 @@ class ServicoDeleteUseCase:
 		self.repo = repo
 
 	def execute(self, codigo: str) -> None:
-		servico = self.repo.read_by_codigo(codigo)
+		servico = self.repo.read_by_id(codigo)
 
 		if not servico:
 			raise ServicoNotFoundError(f"Service with code {codigo} not found.")
