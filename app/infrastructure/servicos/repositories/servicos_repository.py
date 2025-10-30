@@ -37,6 +37,7 @@ class SqlAlchemyServicoRepository(ServicoRepository):
 		model.descricao_servico = servico.descricao_servico
 		model.preco_servico = servico.preco_servico
 		model.prazo_servico = servico.prazo_servico
+		model.user_id = servico.user_id
 		model.is_active = servico.is_active
 		self.session.commit()
 		self.session.refresh(model)
