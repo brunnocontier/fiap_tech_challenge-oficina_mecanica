@@ -5,8 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 from app.core.db import Base, string_connection
 
-# Import todos os os modelos abaixo para que o Alembic possa detectá-los
-from app.infrastructure.users.db.models.user_model import *  # noqa: F401, F403
+from app.infrastructure import *
 
 config = context.config
 
