@@ -1,0 +1,87 @@
+[
+    {
+        "model": "app.infrastructure.servicos.db.models.servico_model.ServicoModel",
+        "data": [
+            {
+                "nome_servico": "Troca de Óleo",
+                "descricao_servico": "Troca completa do óleo do motor, incluindo filtro de óleo e verificação dos níveis",
+                "preco_servico": "89.90",
+                "prazo_servico": 1,
+                "user_id": null,
+                "is_active": true
+            },
+            {
+                "nome_servico": "Alinhamento e Balanceamento",
+                "descricao_servico": "Serviço completo de alinhamento das rodas dianteiras e balanceamento das 4 rodas",
+                "preco_servico": "120.00",
+                "prazo_servico": 1,
+                "user_id": null,
+                "is_active": true
+            },
+            {
+                "nome_servico": "Revisão Completa",
+                "descricao_servico": "Revisão geral do veículo incluindo motor, freios, suspensão, sistema elétrico e fluidos",
+                "preco_servico": "350.00",
+                "prazo_servico": 3,
+                "user_id": null,
+                "is_active": true
+            },
+            {
+                "nome_servico": "Troca de Pastilhas de Freio",
+                "descricao_servico": "Substituição das pastilhas de freio dianteiras ou traseiras, com verificação dos discos",
+                "preco_servico": "180.00",
+                "prazo_servico": 2,
+                "user_id": null,
+                "is_active": true
+            },
+            {
+                "nome_servico": "Diagnóstico Eletrônico",
+                "descricao_servico": "Diagnóstico completo dos sistemas eletrônicos do veículo usando scanner automotivo",
+                "preco_servico": "80.00",
+                "prazo_servico": 1,
+                "user_id": null,
+                "is_active": true
+            },
+            {
+                "nome_servico": "Troca de Bateria",
+                "descricao_servico": "Substituição da bateria do veículo com teste do sistema de carga",
+                "preco_servico": "250.00",
+                "prazo_servico": 1,
+                "user_id": null,
+                "is_active": true
+            },
+            {
+                "nome_servico": "Limpeza de Bicos Injetores",
+                "descricao_servico": "Limpeza e teste dos bicos injetores para melhor performance do motor",
+                "preco_servico": "150.00",
+                "prazo_servico": 2,
+                "user_id": null,
+                "is_active": true
+            },
+            {
+                "nome_servico": "Troca de Amortecedores",
+                "descricao_servico": "Substituição dos amortecedores dianteiros ou traseiros com verificação da suspensão",
+                "preco_servico": "420.00",
+                "prazo_servico": 3,
+                "user_id": null,
+                "is_active": true
+            },
+            {
+                "nome_servico": "Ar Condicionado - Manutenção",
+                "descricao_servico": "Limpeza, higienização e recarga do sistema de ar condicionado",
+                "preco_servico": "180.00",
+                "prazo_servico": 2,
+                "user_id": null,
+                "is_active": true
+            },
+            {
+                "nome_servico": "Geometria Completa",
+                "descricao_servico": "Serviço completo de geometria das 4 rodas com ajuste de caster, camber e convergência",
+                "preco_servico": "200.00",
+                "prazo_servico": 2,
+                "user_id": null,
+                "is_active": true
+            }
+        ]
+    }
+]

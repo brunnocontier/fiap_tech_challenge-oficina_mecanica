@@ -1,0 +1,151 @@
+[
+    {
+        "model": "app.infrastructure.estoque.db.models.estoque_model.EstoqueModel",
+        "data": [
+            {
+                "codigo": "OLEO-MOTOR-5W30",
+                "nome": "Óleo Motor 5W30 Sintético",
+                "descricao": "Óleo lubrificante sintético para motores, viscosidade 5W30, embalagem de 1 litro",
+                "categoria": "Lubrificantes",
+                "preco_unitario": "25.90",
+                "quantidade_disponivel": 50,
+                "quantidade_minima": 10,
+                "unidade_medida": "LITRO",
+                "fornecedor": "Castrol Brasil",
+                "ativo": true
+            },
+            {
+                "codigo": "FILTRO-OLEO-W712",
+                "nome": "Filtro de Óleo W712/52",
+                "descricao": "Filtro de óleo para motores 1.0, 1.4 e 1.6 - Volkswagen, Fiat, Ford",
+                "categoria": "Filtros",
+                "preco_unitario": "18.50",
+                "quantidade_disponivel": 30,
+                "quantidade_minima": 5,
+                "unidade_medida": "UNIDADE",
+                "fornecedor": "Tecfil",
+                "ativo": true
+            },
+            {
+                "codigo": "PASTILHA-FREIO-PD1234",
+                "nome": "Pastilha de Freio Dianteira",
+                "descricao": "Pastilha de freio cerâmica para sistema dianteiro - Honda Civic, Corolla",
+                "categoria": "Freios",
+                "preco_unitario": "89.90",
+                "quantidade_disponivel": 20,
+                "quantidade_minima": 3,
+                "unidade_medida": "CONJUNTO",
+                "fornecedor": "Fras-le",
+                "ativo": true
+            },
+            {
+                "codigo": "BATERIA-60AH",
+                "nome": "Bateria Automotiva 60Ah",
+                "descricao": "Bateria selada 12V 60Ah para carros de passeio com 18 meses de garantia",
+                "categoria": "Elétrica",
+                "preco_unitario": "189.90",
+                "quantidade_disponivel": 15,
+                "quantidade_minima": 2,
+                "unidade_medida": "UNIDADE",
+                "fornecedor": "Moura",
+                "ativo": true
+            },
+            {
+                "codigo": "VELA-IGNICAO-NGK",
+                "nome": "Vela de Ignição NGK Laser Platinum",
+                "descricao": "Vela de ignição com eletrodo de platina para melhor performance e durabilidade",
+                "categoria": "Ignição",
+                "preco_unitario": "32.90",
+                "quantidade_disponivel": 40,
+                "quantidade_minima": 8,
+                "unidade_medida": "UNIDADE",
+                "fornecedor": "NGK do Brasil",
+                "ativo": true
+            },
+            {
+                "codigo": "AMORTECEDOR-TRAS",
+                "nome": "Amortecedor Traseiro Cofap",
+                "descricao": "Amortecedor traseiro hidráulico para veículos de passeio - linha Volkswagen",
+                "categoria": "Suspensão",
+                "preco_unitario": "125.00",
+                "quantidade_disponivel": 12,
+                "quantidade_minima": 2,
+                "unidade_medida": "UNIDADE",
+                "fornecedor": "Cofap",
+                "ativo": true
+            },
+            {
+                "codigo": "PNEU-175-70R14",
+                "nome": "Pneu Aro 14 175/70R14",
+                "descricao": "Pneu radial 175/70R14 para carros populares - Gol, Palio, Celta",
+                "categoria": "Pneus",
+                "preco_unitario": "189.00",
+                "quantidade_disponivel": 25,
+                "quantidade_minima": 4,
+                "unidade_medida": "UNIDADE",
+                "fornecedor": "Pirelli",
+                "ativo": true
+            },
+            {
+                "codigo": "FLUIDO-FREIO-DOT4",
+                "nome": "Fluido de Freio DOT 4",
+                "descricao": "Fluido para sistema de freios DOT 4, embalagem de 500ml",
+                "categoria": "Fluidos",
+                "preco_unitario": "15.90",
+                "quantidade_disponivel": 35,
+                "quantidade_minima": 6,
+                "unidade_medida": "ML",
+                "fornecedor": "Bosch",
+                "ativo": true
+            },
+            {
+                "codigo": "CORREIA-DENTADA",
+                "nome": "Correia Dentada 137 Dentes",
+                "descricao": "Correia dentada do comando de válvulas para motores 1.0 e 1.4 8V",
+                "categoria": "Correias",
+                "preco_unitario": "45.90",
+                "quantidade_disponivel": 18,
+                "quantidade_minima": 3,
+                "unidade_medida": "UNIDADE",
+                "fornecedor": "Gates",
+                "ativo": true
+            },
+            {
+                "codigo": "RADIADOR-GOL-G4",
+                "nome": "Radiador Gol G4 1.0/1.6",
+                "descricao": "Radiador de água para Volkswagen Gol G4 motores 1.0 e 1.6 - sem ar condicionado",
+                "categoria": "Sistema de Arrefecimento",
+                "preco_unitario": "235.00",
+                "quantidade_disponivel": 8,
+                "quantidade_minima": 1,
+                "unidade_medida": "UNIDADE",
+                "fornecedor": "Valeo",
+                "ativo": true
+            },
+            {
+                "codigo": "CABO-VELA-JOGO",
+                "nome": "Jogo de Cabos de Vela",
+                "descricao": "Jogo completo de cabos de vela para motores 1.0 4 cilindros - silicone",
+                "categoria": "Ignição",
+                "preco_unitario": "68.90",
+                "quantidade_disponivel": 22,
+                "quantidade_minima": 4,
+                "unidade_medida": "JOGO",
+                "fornecedor": "Eldor",
+                "ativo": true
+            },
+            {
+                "codigo": "ESCAPAMENTO-COMPLETO",
+                "nome": "Escapamento Completo Gol/Palio",
+                "descricao": "Sistema de escapamento completo para Gol G3/G4 e Palio 1.0/1.4",
+                "categoria": "Escapamento",
+                "preco_unitario": "280.00",
+                "quantidade_disponivel": 6,
+                "quantidade_minima": 1,
+                "unidade_medida": "UNIDADE",
+                "fornecedor": "Fortlev",
+                "ativo": true
+            }
+        ]
+    }
+]
